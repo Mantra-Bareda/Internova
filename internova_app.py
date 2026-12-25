@@ -23,12 +23,13 @@ with app.app_context():
 
 # Firebase Initialization
 firebase_key_paths = [
+    os.getenv("FIREBASE_KEY_PATH"),
     '/etc/secrets/firebase-auth.json',
     'firebase-auth.json',
     os.path.join(app.root_path, 'firebase-auth.json')
 ]
 
-firebase_cred_path = next((path for path in firebase_key_paths if os.path.exists(path)), None)
+firebase_cred_path = next((path for path in firebase_key_paths if path and os.path.exists(path)), None)
 
 if not firebase_cred_path:
     raise FileNotFoundError("firebase-auth.json not found in /etc/secrets/ or root directory.")

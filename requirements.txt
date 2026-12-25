@@ -25,6 +25,7 @@ googleapis-common-protos==1.75.0
 greenlet==3.5.1
 grpcio==1.80.0
 grpcio-status==1.62.3
+gunicorn==23.0.0
 h11==0.16.0
 h2==4.3.0
 hpack==4.1.0
