@@ -1,0 +1,48 @@
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python Cache & Build Artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+.Python
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment Variables & Secrets
+.env
+.env.*
+!.env.example
+firebase-auth.json
+*firebase-adminsdk*.json
+serviceAccountKey.json
+secrets/
+*.pem
+*.key
+
+# Databases & Local Instance Data (contains user/personal data)
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs & Temporary/Scratch Files
+*.log
+extra.txt
+extra.py
+
+# IDE & OS Files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
