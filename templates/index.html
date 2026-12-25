@@ -2,313 +2,716 @@
 
 {% block content %}
 <style>
-    .hero-section {
+    /* ============================================================
+       INTERNOVA PUBLIC LANDING PAGE
+       Art Deco Obsidian & Gold System | 4px Spacing Grid
+       ============================================================ */
+    .lp-wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 16px;
+    }
+
+    @media (min-width: 768px) {
+        .lp-wrap {
+            padding: 0 32px;
+        }
+    }
+
+    /* Section Spacing (strict 4px grid: 48, 64, 96) */
+    .lp-hero {
+        padding: 48px 0 64px;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    @media (min-width: 960px) {
+        .lp-hero {
+            padding: 64px 0 96px;
+        }
+    }
+
+    .lp-section {
+        padding: 64px 0;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+    }
+
+    @media (min-width: 960px) {
+        .lp-section {
+            padding: 96px 0;
+        }
+    }
+
+    /* Asymmetric Hero Grid */
+    .lp-hero-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 32px;
+        align-items: start;
+    }
+
+    @media (min-width: 960px) {
+        .lp-hero-grid {
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 48px;
+            align-items: center;
+        }
+    }
+
+    .lp-hero-copy {
+        text-align: left;
+    }
+
+    .lp-hero-title {
+        font-family: 'Marcellus', serif;
+        font-size: clamp(2rem, 4.2vw, 3.25rem);
+        line-height: 1.15;
+        letter-spacing: 0.04em;
+        text-transform: none;
+        color: #F2F0E4;
+        margin: 0 0 24px 0;
+        text-shadow: none;
+    }
+
+    .lp-hero-title span {
+        color: #D4AF37;
+    }
+
+    .lp-hero-sub {
+        font-size: 1.0625rem;
+        line-height: 1.65;
+        color: #C8C4B8;
+        margin: 0 0 32px 0;
+        max-width: 540px;
+    }
+
+    /* Single Primary CTA + Quiet Secondary Link */
+    .lp-cta-row {
         display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 24px;
+    }
+
+    .lp-btn-primary {
+        display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-height: calc(100vh - 100px);
-        padding: 2rem 1.25rem;
-        background: transparent;
-        position: relative;
+        min-height: 48px;
+        padding: 12px 24px;
+        background-color: #D4AF37;
+        color: #0A0A0A;
+        border: 1px solid #D4AF37;
+        border-radius: 2px;
+        font-family: 'Marcellus', serif;
+        font-size: 0.95rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .lp-btn-primary:hover {
+        background-color: #E3C152;
+        color: #0A0A0A;
+    }
+
+    .lp-link-quiet {
+        color: #F2F0E4;
+        font-size: 0.95rem;
+        text-decoration: none;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.5);
+        padding-bottom: 4px;
+        transition: color 180ms ease, border-color 180ms ease;
+    }
+
+    .lp-link-quiet:hover {
+        color: #D4AF37;
+        border-color: #D4AF37;
+    }
+
+    .lp-auth-note {
+        margin-top: 16px;
+        font-size: 0.875rem;
+        color: #A8A498;
+    }
+
+    /* Signature Interactive Preview Panel */
+    .lp-preview-panel {
+        background-color: #141414;
+        border: 1px solid rgba(212, 175, 55, 0.35);
+        border-radius: 4px;
         overflow: hidden;
     }
 
-    @media (min-width: 768px) {
-        .hero-section { padding: 3.75rem 1.25rem; }
+    .lp-preview-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        background-color: #0F0F0F;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        gap: 12px;
     }
 
-    .hero-content {
-        max-width: 600px;
-        text-align: center;
-        position: relative;
-        z-index: 1;
-        animation: slideInUp 0.6s cubic-bezier(0.2, 0, 0, 1);
+    .lp-preview-file {
+        font-size: 0.875rem;
+        color: #F2F0E4;
+        font-weight: 600;
     }
 
-    .hero-content h1 {
-        font-size: clamp(2rem, 8vw, 3.5rem);
-        font-weight: 500;
-        color: var(--md-primary);
-        margin-bottom: 1rem;
+    .lp-preview-meta {
+        font-size: 0.8125rem;
+        color: #A8A498;
+    }
+
+    .lp-preview-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        background-color: #101010;
+    }
+
+    .lp-tab-btn {
+        padding: 12px 8px;
+        background: transparent;
+        border: none;
+        border-right: 1px solid rgba(212, 175, 55, 0.15);
+        color: #A8A498;
+        font-family: 'Josefin Sans', sans-serif;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .lp-tab-btn:last-child {
+        border-right: none;
+    }
+
+    .lp-tab-btn.is-active {
+        background-color: #1A1812;
+        color: #D4AF37;
+        box-shadow: inset 0 -2px 0 #D4AF37;
+    }
+
+    .lp-tab-btn:hover:not(.is-active) {
+        color: #F2F0E4;
+        background-color: #161616;
+    }
+
+    .lp-preview-body {
+        padding: 24px;
+    }
+
+    .lp-tab-pane {
+        display: none;
+    }
+
+    .lp-tab-pane.is-active {
+        display: block;
+    }
+
+    .lp-score-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .lp-metric-box {
+        background-color: #0A0A0A;
+        border: 1px solid rgba(212, 175, 55, 0.22);
+        border-radius: 2px;
+        padding: 16px;
+    }
+
+    .lp-metric-label {
+        font-size: 0.8125rem;
+        color: #A8A498;
+        margin-bottom: 4px;
+    }
+
+    .lp-metric-value {
+        font-family: 'Marcellus', serif;
+        font-size: 1.75rem;
+        color: #D4AF37;
         line-height: 1.2;
     }
 
-    .hero-content p {
-        font-size: 1rem;
-        color: var(--md-on-surface-variant);
-        margin-bottom: 2rem;
-        line-height: 1.6;
-    }
-
-    @media (min-width: 768px) {
-        .hero-content p {
-            font-size: 1.125rem;
-            margin-bottom: 2.5rem;
-        }
-    }
-
-    .auth-buttons {
+    .lp-gap-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
         display: flex;
         flex-direction: column;
-        gap: 1rem;
-        justify-content: center;
+        gap: 12px;
     }
 
-    @media (min-width: 768px) {
-        .auth-buttons {
-            flex-direction: row;
-        }
+    .lp-gap-item {
+        padding: 12px 16px;
+        background-color: #0A0A0A;
+        border-left: 2px solid #D4AF37;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        color: #F2F0E4;
     }
 
-    .auth-button {
-        padding: 0.75rem 2rem;
-        border-radius: 9999px;
+    .lp-gap-item strong {
+        color: #D4AF37;
         font-weight: 600;
+    }
+
+    /* Section Headers (Left-aligned, no eyebrow slop) */
+    .lp-section-head {
+        max-width: 680px;
+        margin-bottom: 48px;
+        text-align: left;
+    }
+
+    .lp-section-head h2 {
+        font-family: 'Marcellus', serif;
+        font-size: clamp(1.5rem, 3vw, 2.25rem);
+        line-height: 1.2;
+        letter-spacing: 0.06em;
+        color: #D4AF37;
+        margin: 0 0 12px 0;
+        text-shadow: none;
+    }
+
+    .lp-section-head p {
         font-size: 1rem;
-        border: none;
-        cursor: pointer;
-        transition: all 300ms cubic-bezier(0.2, 0, 0, 1);
-        text-decoration: none;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 44px; /* Touch target */
-        width: 100%;
+        line-height: 1.6;
+        color: #C8C4B8;
+        margin: 0;
     }
 
-    @media (min-width: 768px) {
-        .auth-button { width: auto; }
-    }
-
-    .auth-button.primary {
-        background-color:#D4AF37;
-        color:#21005D;
-    }
-
-    @media (min-width: 768px) {
-        .auth-button.primary:hover {
-            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.5);
-            transform: translateY(-2px);
-        }
-    }
-
-    .auth-button.secondary {
-        background-color: transparent;
-        border: 2px solid var(--md-primary);
-        color: var(--md-primary);
-    }
-
-    @media (min-width: 768px) {
-        .auth-button.secondary:hover {
-            border-color: #D4AF37;
-            color: #D4AF37;
-        }
-    }
-
-    .auth-button:active {
-        transform: scale(0.95);
-    }
-
-    .features-section {
-        max-width: 1200px;
-        margin: 3rem auto;
-        padding: 0 1rem;
-    }
-
-    @media (min-width: 768px) {
-        .features-section { margin: 5rem auto; padding: 0 1.25rem; }
-    }
-
-    .features-title {
-        text-align: center;
-        font-size: 1.75rem;
-        font-weight: 500;
-        color: var(--md-primary);
-        margin-bottom: 0.75rem;
-    }
-
-    @media (min-width: 768px) {
-        .features-title { font-size: 2rem; }
-    }
-
-    .features-subtitle {
-        text-align: center;
-        color: var(--md-on-surface-variant);
-        font-size: 1rem;
-        margin-bottom: 2rem;
-    }
-
-    @media (min-width: 768px) {
-        .features-subtitle { margin-bottom: 3rem; }
-    }
-
-    .features-grid {
+    /* 3-Stage Architecture Grid */
+    .lp-stages-grid {
         display: grid;
         grid-template-columns: 1fr;
-        gap: 1.5rem;
+        gap: 24px;
     }
 
-    @media (min-width: 768px) {
-        .features-grid {
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2rem;
+    @media (min-width: 900px) {
+        .lp-stages-grid {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
         }
     }
 
-    .feature-card {
-        background: var(--md-surface-container);
-        border-radius: 1.5rem;
-        padding: 1.5rem;
-        text-align: center;
-        animation: scaleIn 0.5s cubic-bezier(0.2, 0, 0, 1);
-        transition: all 300ms cubic-bezier(0.2, 0, 0, 1);
-    }
-
-    @media (min-width: 768px) {
-        .feature-card { padding: 2rem 1.5rem; }
-    }
-
-    .feature-card:nth-child(1) { animation-delay: 0.1s; }
-    .feature-card:nth-child(2) { animation-delay: 0.2s; }
-    .feature-card:nth-child(3) { animation-delay: 0.3s; }
-
-    @media (min-width: 768px) {
-        .feature-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
-        }
-    }
-
-    .feature-icon {
-        font-size: 2.5rem;
-        margin-bottom: 1rem;
-    }
-    
-    @media (min-width: 768px) {
-        .feature-icon { font-size: 3rem; }
-    }
-
-    .feature-card h3 {
-        font-size: 1.25rem;
-        font-weight: 600;
-        color: var(--md-primary);
-        margin: 0 0 0.75rem 0;
-    }
-
-    .feature-card p {
-        color: #F2F0E4;
-        line-height: 1.6;
-        margin: 0;
-        font-size: 0.95rem;
-    }
-    
-    @media (min-width: 768px) {
-        .feature-card p { font-size: 1rem; }
-    }
-
-    .cta-section {
-        background: linear-gradient(135deg, rgba(103, 80, 164, 0.1) 0%, rgba(232, 222, 248, 0.2) 100%);
-        border-radius: 1.5rem;
-        padding: 2.5rem 1.5rem;
-        text-align: center;
-        margin: 3rem 1rem;
-        max-width: 1000px;
-        animation: slideInUp 0.6s cubic-bezier(0.2, 0, 0, 1);
+    .lp-stage-card {
+        background-color: #141414;
+        border: 1px solid rgba(212, 175, 55, 0.25);
+        border-radius: 4px;
+        padding: 24px;
         display: flex;
         flex-direction: column;
-        align-items: center;
+        gap: 16px;
+        transition: border-color 180ms ease;
     }
 
-    @media (min-width: 768px) {
-        .cta-section {
-            padding: 3.75rem 2.5rem;
-            margin: 5rem auto 2.5rem;
-            border-radius: 2rem;
+    .lp-stage-card:hover {
+        border-color: rgba(212, 175, 55, 0.65);
+    }
+
+    .lp-stage-num {
+        font-family: 'Marcellus', serif;
+        font-size: 0.875rem;
+        color: #D4AF37;
+        letter-spacing: 0.12em;
+        padding-bottom: 12px;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+    }
+
+    .lp-stage-card h3 {
+        font-family: 'Marcellus', serif;
+        font-size: 1.25rem;
+        color: #F2F0E4;
+        margin: 0;
+        letter-spacing: 0.04em;
+    }
+
+    .lp-feature-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .lp-feature-list li {
+        font-size: 0.9375rem;
+        line-height: 1.55;
+        color: #C8C4B8;
+    }
+
+    .lp-feature-list li strong {
+        display: block;
+        color: #F2F0E4;
+        margin-bottom: 4px;
+    }
+
+    /* Asymmetric Version Diff & Virtual Office Split */
+    .lp-split-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 32px;
+        align-items: start;
+    }
+
+    @media (min-width: 900px) {
+        .lp-split-grid {
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 48px;
         }
     }
 
-    .cta-section h2 {
-        font-size: 1.75rem;
-        font-weight: 500;
-        color: var(--md-primary);
-        margin-bottom: 0.75rem;
+    .lp-diff-table {
+        background-color: #141414;
+        border: 1px solid rgba(212, 175, 55, 0.28);
+        border-radius: 4px;
+        overflow: hidden;
+    }
+
+    .lp-diff-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .lp-diff-row:last-child {
+        border-bottom: none;
+    }
+
+    .lp-diff-cell {
+        padding: 16px;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        color: #C8C4B8;
+    }
+
+    .lp-diff-cell:first-child {
+        border-right: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .lp-diff-head {
+        background-color: #0F0F0F;
+        font-family: 'Marcellus', serif;
+        color: #D4AF37;
+        font-size: 0.875rem;
+        letter-spacing: 0.08em;
+    }
+
+    /* Evaluation Rubric Strip */
+    .lp-rubric-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
     }
 
     @media (min-width: 768px) {
-        .cta-section h2 { font-size: 2rem; }
+        .lp-rubric-grid {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
     }
 
-    .cta-section p {
+    .lp-rubric-item {
+        background-color: #141414;
+        border-top: 2px solid #D4AF37;
+        border-right: 1px solid rgba(212, 175, 55, 0.2);
+        border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        border-left: 1px solid rgba(212, 175, 55, 0.2);
+        border-radius: 2px;
+        padding: 24px;
+    }
+
+    .lp-rubric-item h3 {
+        font-family: 'Marcellus', serif;
+        font-size: 1.125rem;
+        color: #F2F0E4;
+        margin: 0 0 8px 0;
+    }
+
+    .lp-rubric-item p {
+        font-size: 0.9375rem;
+        line-height: 1.6;
+        color: #C8C4B8;
+        margin: 0;
+    }
+
+    /* Closing CTA Band */
+    .lp-closing {
+        padding: 64px 0;
+    }
+
+    .lp-closing-box {
+        background-color: #141414;
+        border: 1px solid rgba(212, 175, 55, 0.35);
+        border-radius: 4px;
+        padding: 32px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        align-items: flex-start;
+        justify-content: space-between;
+    }
+
+    @media (min-width: 768px) {
+        .lp-closing-box {
+            flex-direction: row;
+            align-items: center;
+            padding: 48px;
+        }
+    }
+
+    .lp-closing-box h2 {
+        font-family: 'Marcellus', serif;
+        font-size: clamp(1.375rem, 2.5vw, 1.875rem);
+        color: #D4AF37;
+        margin: 0 0 8px 0;
+        text-shadow: none;
+    }
+
+    .lp-closing-box p {
+        margin: 0;
+        color: #C8C4B8;
         font-size: 1rem;
-        color: var(--md-on-surface-variant);
-        margin-bottom: 1.5rem;
-        max-width: 500px;
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    @media (min-width: 768px) {
-        .cta-section p {
-            font-size: 1.125rem;
-            margin-bottom: 2rem;
-        }
+        max-width: 520px;
     }
 </style>
 
-<div class="hero-section">
-    <div class="hero-content">
-        <h1 style="color:#D4AF37;">🎓 <span style="text-shadow: 0 0 10px #D4AF37;">Welcome to Internova</span></h1>
-        <p style="color:silver;">Your intelligent career companion. Get AI-powered resume analysis, personalized internship recommendations, and interview preparation.</p>
-        
-        <div class="auth-buttons">
-            {% if session.user_id %}
-                <a href="{{ url_for('dashboard_redirect') }}" class="auth-button primary">Go to Dashboard →</a>
-            {% else %}
-                <a href="{{ url_for('login') }}" class="auth-button primary">Sign In →</a>
-                <a href="{{ url_for('register') }}" class="auth-button secondary">Create Account</a>
-            {% endif %}
+<div class="lp-wrap">
+    <!-- SECTION 1: ASYMMETRIC HERO + SIGNATURE DIAGNOSTIC PREVIEW -->
+    <section class="lp-hero" aria-label="Introduction">
+        <div class="lp-hero-grid">
+            <div class="lp-hero-copy">
+                <h1 class="lp-hero-title">
+                    Diagnose your resume. <span>Close your skill gaps.</span> Land your internship.
+                </h1>
+                <p class="lp-hero-sub">
+                    Upload a PDF or DOCX resume to receive a 0–100 Skill Score, a candid "Why Not Hired" gap report, a role-specific roadmap, and targeted mock interview practice.
+                </p>
+                <div class="lp-cta-row">
+                    <a href="{{ url_for('login') }}" class="lp-btn-primary">Sign in with Google</a>
+                    <a href="{{ url_for('register') }}" class="lp-link-quiet">Create an account</a>
+                </div>
+                <p class="lp-auth-note">
+                    Single-click authentication via Google. Your account and resume workspace are created automatically on first sign-in.
+                </p>
+            </div>
+
+            <!-- SIGNATURE INTERACTIVE MOMENT -->
+            <div class="lp-preview-panel" aria-label="Interactive Resume Diagnostic Preview">
+                <div class="lp-preview-header">
+                    <span class="lp-preview-file">resume_v2_backend.pdf</span>
+                    <span class="lp-preview-meta">Sample Diagnostic Output</span>
+                </div>
+                <div class="lp-preview-tabs" role="tablist" aria-label="Diagnostic views">
+                    <button type="button" class="lp-tab-btn is-active" role="tab" aria-selected="true" data-tab="gap">01. Skill Score</button>
+                    <button type="button" class="lp-tab-btn" role="tab" aria-selected="false" data-tab="roadmap">02. Roadmap</button>
+                    <button type="button" class="lp-tab-btn" role="tab" aria-selected="false" data-tab="interview">03. Interview</button>
+                </div>
+                <div class="lp-preview-body">
+                    <div class="lp-tab-pane is-active" data-pane="gap">
+                        <div class="lp-score-row">
+                            <div class="lp-metric-box">
+                                <div class="lp-metric-label">Skill Score</div>
+                                <div class="lp-metric-value">64 / 100</div>
+                            </div>
+                            <div class="lp-metric-box">
+                                <div class="lp-metric-label">Portfolio Design</div>
+                                <div class="lp-metric-value">6 / 10</div>
+                            </div>
+                        </div>
+                        <ul class="lp-gap-list">
+                            <li class="lp-gap-item">
+                                <strong>Why Not Hired:</strong> Projects list tech stacks without measurable latency, throughput, or test coverage outcomes.
+                            </li>
+                            <li class="lp-gap-item">
+                                <strong>Missing Signal:</strong> No deployed repository links or SQL/API integration examples for backend intern screens.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="lp-tab-pane" data-pane="roadmap">
+                        <ul class="lp-gap-list">
+                            <li class="lp-gap-item">
+                                <strong>Target Track:</strong> Backend Engineering Intern (Python / Flask / SQL)
+                            </li>
+                            <li class="lp-gap-item">
+                                <strong>Milestone 1:</strong> Add integration tests and document REST endpoints on your primary repository.
+                            </li>
+                            <li class="lp-gap-item">
+                                <strong>Milestone 2:</strong> Ask the Roadmap Chat assistant how to scope a 2-week database migration project.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="lp-tab-pane" data-pane="interview">
+                        <ul class="lp-gap-list">
+                            <li class="lp-gap-item">
+                                <strong>Role-Specific Prompt:</strong> "Walk through how you handled database schema changes and session state in your Flask project."
+                            </li>
+                            <li class="lp-gap-item">
+                                <strong>Follow-Up Evaluation:</strong> Mock Interview Simulator scores clarity, trade-off reasoning, and concrete examples from your uploaded resume.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
         </div>
-    </div>
+    </section>
+
+    <!-- SECTION 2: THREE-STAGE READINESS ARCHITECTURE (7 REAL FEATURES) -->
+    <section class="lp-section" aria-label="Platform capabilities">
+        <div class="lp-section-head">
+            <h2>One structured workflow from resume to internship</h2>
+            <p>Every tool in Internova operates on the same uploaded resume and profile, so your gap report, roadmap, and interview practice stay aligned.</p>
+        </div>
+
+        <div class="lp-stages-grid">
+            <div class="lp-stage-card">
+                <div class="lp-stage-num">STAGE 01 — DIAGNOSE</div>
+                <h3>Audit your baseline</h3>
+                <ul class="lp-feature-list">
+                    <li>
+                        <strong>Resume Upload &amp; Versioning</strong>
+                        Upload PDF or DOCX resumes, store iterative revisions, and compare changes across versions.
+                    </li>
+                    <li>
+                        <strong>Skill Score &amp; Gap Report</strong>
+                        Receive a 0–100 readiness score, a direct "Why Not Hired" breakdown, and a portfolio design rating.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="lp-stage-card">
+                <div class="lp-stage-num">STAGE 02 — PREPARE</div>
+                <h3>Close technical gaps</h3>
+                <ul class="lp-feature-list">
+                    <li>
+                        <strong>Career Roadmap &amp; AI Chat</strong>
+                        Select a target career option, generate a phased learning roadmap, and ask follow-up questions in Roadmap Chat.
+                    </li>
+                    <li>
+                        <strong>Mock Interview Simulator</strong>
+                        Practice with role-specific interview questions generated from your resume and receive structured feedback.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="lp-stage-card">
+                <div class="lp-stage-num">STAGE 03 — APPLY &amp; PRACTICE</div>
+                <h3>Match and execute</h3>
+                <ul class="lp-feature-list">
+                    <li>
+                        <strong>Internship Finder &amp; Alignment</strong>
+                        Surface internships matched to your background alongside Career Alignment mapping for long-term role fit.
+                    </li>
+                    <li>
+                        <strong>Virtual Office &amp; In-App Tracks</strong>
+                        Complete simulated workplace tasks and structured in-app internship tracks tied to your target role.
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: VERSION COMPARISON & VIRTUAL PRACTICE -->
+    <section class="lp-section" aria-label="Resume versioning and tracking">
+        <div class="lp-split-grid">
+            <div>
+                <div class="lp-section-head" style="margin-bottom: 24px;">
+                    <h2>Track measurable resume progress across revisions</h2>
+                    <p>Upload an updated draft under any existing resume to compare your Skill Score, resolved gaps, and portfolio recommendations side by side.</p>
+                </div>
+                <p style="color: #A8A498; font-size: 0.9375rem; line-height: 1.6; margin: 0;">
+                    Instead of guessing whether edits improved your candidacy, Internova records each version in your workspace so you can verify what changed before submitting applications.
+                </p>
+            </div>
+
+            <div class="lp-diff-table" aria-label="Sample version comparison">
+                <div class="lp-diff-row">
+                    <div class="lp-diff-cell lp-diff-head">Version 1 (Initial Draft)</div>
+                    <div class="lp-diff-cell lp-diff-head">Version 2 (Revised)</div>
+                </div>
+                <div class="lp-diff-row">
+                    <div class="lp-diff-cell">Skill Score: 52 / 100</div>
+                    <div class="lp-diff-cell" style="color: #D4AF37;">Skill Score: 74 / 100</div>
+                </div>
+                <div class="lp-diff-row">
+                    <div class="lp-diff-cell">Bullets describe coursework responsibilities only.</div>
+                    <div class="lp-diff-cell">Bullets quantify API endpoints, schema design, and deployed URLs.</div>
+                </div>
+                <div class="lp-diff-row">
+                    <div class="lp-diff-cell">Internship recommendation: Hold until portfolio added.</div>
+                    <div class="lp-diff-cell" style="color: #F2F0E4;">Internship recommendation: Ready for targeted roles.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: TRANSPARENT EVALUATION RUBRIC -->
+    <section class="lp-section" aria-label="How evaluation works">
+        <div class="lp-section-head">
+            <h2>Transparent inputs and outputs</h2>
+            <p>No black-box promises—here is exactly what your workspace processes when you sign in.</p>
+        </div>
+
+        <div class="lp-rubric-grid">
+            <div class="lp-rubric-item">
+                <h3>Supported Formats</h3>
+                <p>Text is extracted directly from uploaded <code>.pdf</code> and <code>.docx</code> resume files and stored per user account.</p>
+            </div>
+            <div class="lp-rubric-item">
+                <h3>Credit-Based Actions</h3>
+                <p>Every account tracks its credit balance transparently in the navigation bar across analyses, roadmaps, and mock interviews.</p>
+            </div>
+            <div class="lp-rubric-item">
+                <h3>Google-Verified Access</h3>
+                <p>Sign in and account creation run through Firebase Google Authentication with no separate password to manage.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: CLOSING ACTION BAND -->
+    <section class="lp-closing" aria-label="Get started">
+        <div class="lp-closing-box">
+            <div>
+                <h2>Start with your current resume</h2>
+                <p>Sign in with Google to upload your PDF or DOCX and run your first readiness diagnostic.</p>
+            </div>
+            <div class="lp-cta-row">
+                <a href="{{ url_for('login') }}" class="lp-btn-primary">Sign in with Google</a>
+                <a href="{{ url_for('register') }}" class="lp-link-quiet">Create an account</a>
+            </div>
+        </div>
+    </section>
 </div>
 
-<div class="features-section">
-    <h2 class="features-title" style="color:#D4AF37">What You Can Do</h2>
-    <p class="features-subtitle" style="color:silver">Comprehensive career tools powered by AI</p>
-    
-    <div class="features-grid">
-        <div class="feature-card">
-            <div class="feature-icon">📊</div>
-            <h3>Resume Analysis</h3>
-            <p>Get detailed insights into your resume including skill scores, improvements needed, and portfolio recommendations.</p>
-        </div>
-        
-        <div class="feature-card">
-            <div class="feature-icon">💼</div>
-            <h3>Internship Finder</h3>
-            <p>Discover personalized internship opportunities that match your skill level and academic background.</p>
-        </div>
-        
-        <div class="feature-card">
-            <div class="feature-icon">🎤</div>
-            <h3>Interview Prep</h3>
-            <p>Practice with AI-generated interview questions tailored to your skills and get expert feedback.</p>
-        </div>
-        <div class="feature-card">
-            <div class="feature-icon">🚀</div>
-            <h3>Career Alignment</h3>
-            <p>Harmoniously integrating your core strengths, passions, and values with long-term professional opportunities to achieve sustainable growth, and a great career.</p>
-        </div>
-    </div>
-</div>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const tabs = document.querySelectorAll('.lp-tab-btn');
+        const panes = document.querySelectorAll('.lp-tab-pane');
 
-<div class="cta-section">
-    <h2 style="color:#D4AF37">Ready to Level Up Your Career?</h2>
-    <p style="color:silver">Join thousands of students using Internova to land their dream internships.</p>
-    {% if session.user_id %}
-        <a href="{{ url_for('dashboard_redirect') }}" class="auth-button primary">Go to Dashboard →</a>
-    {% else %}
-        <a href="{{ url_for('login') }}" class="auth-button primary">Get Started Now →</a>
-    {% endif %}
-</div>
-
+        tabs.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const target = btn.getAttribute('data-tab');
+                tabs.forEach((t) => {
+                    t.classList.remove('is-active');
+                    t.setAttribute('aria-selected', 'false');
+                });
+                panes.forEach((p) => {
+                    p.classList.toggle('is-active', p.getAttribute('data-pane') === target);
+                });
+                btn.classList.add('is-active');
+                btn.setAttribute('aria-selected', 'true');
+            });
+        });
+    });
+</script>
 {% endblock %}

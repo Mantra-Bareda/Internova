@@ -44,7 +44,9 @@ except ValueError:
 def index():
     if 'user_id' in session:
         user = User.query.get(session['user_id'])
-        return render_template('index.html', user=user)
+        if user:
+            return redirect(url_for('dashboard', user_id=user.id))
+        session.pop('user_id', None)
     return render_template('index.html')
 
 def extract_text_from_file(file):
